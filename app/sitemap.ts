@@ -4,7 +4,7 @@ import { locales } from '@/core/lib/i18n'
 
 /**
  * Sitemap XML auto-generata.
- * Include: home + /case/{slug} × 3 + /galleria + /quartiere + /faq + /cripto + /privacy
+ * Include: home + /case/{slug} × 3 + /galleria + /quartiere + /lambrate-sicura + /faq + /cripto + /privacy
  * per ogni locale, con alternates hreflang.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,6 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Quartiere
   addPage((l) => `/${l}/quartiere`, 0.7, 'monthly')
+
+  // Lambrate è sicura?
+  addPage((l) => `/${l}/lambrate-sicura`, 0.7, 'monthly')
 
   // FAQ
   addPage((l) => `/${l}/faq`, 0.5, 'monthly')

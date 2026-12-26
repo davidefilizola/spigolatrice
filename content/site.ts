@@ -128,8 +128,8 @@ export const site = {
         en: "All three apartments are in Milan's Lambrate university district — one of the city's liveliest, safest and best-served areas, full of shops, supermarkets, restaurants, bars and pharmacies. The Carrefour supermarket nearby is open 7 a.m. to midnight.",
       },
       {
-        it: 'A due minuti a piedi dalla metropolitana M2 (linea verde) e dalla stazione FS di Lambrate: Piazza Duomo è a dieci minuti, la Stazione Centrale a dieci minuti, l\'aeroporto di Linate raggiungibile con un bus diretto.',
-        en: 'Two minutes on foot to the M2 metro (green line) and the Lambrate railway station: ten minutes to Piazza Duomo, ten minutes to Milano Centrale, and a direct bus to Linate airport.',
+        it: 'A due minuti a piedi dalla metropolitana M2 (linea verde) e a sei dalla stazione FS di Lambrate: Piazza Duomo è a dieci minuti, la Stazione Centrale a dieci minuti, l\'aeroporto di Linate raggiungibile con un bus diretto.',
+        en: 'Two minutes on foot to the M2 metro (green line) and six to the Lambrate railway station: ten minutes to Piazza Duomo, ten minutes to Milano Centrale, and a direct bus to Linate airport.',
       },
       {
         it: 'A pochi passi: Politecnico di Milano Campus Leonardo, Università Statale, CNR, East Market e Fuori Salone di via Ventura, Istituto Nazionale dei Tumori, Istituto Neurologico Besta, Istituto Clinico Città Studi. L\'auto non serve, ma se l\'avete c\'è un parcheggio custodito sotto casa.',
@@ -142,8 +142,8 @@ export const site = {
         icon: '🚇',
         title: { it: 'Super collegato', en: 'Well connected' },
         text: {
-          it: 'Metro M2 a 2 minuti, stazione FS Lambrate a 2 minuti, dieci minuti a Piazza Duomo e dieci alla Stazione Centrale.',
-          en: 'M2 metro 2 minutes away, Lambrate FS station 2 minutes, ten minutes to Piazza Duomo and ten to Milano Centrale.',
+          it: 'Metro M2 a 2 minuti, stazione FS Lambrate a 6 minuti, dieci minuti a Piazza Duomo e dieci alla Stazione Centrale.',
+          en: 'M2 metro 2 minutes away, Lambrate FS station 6 minutes, ten minutes to Piazza Duomo and ten to Milano Centrale.',
         },
       },
       {
@@ -190,7 +190,7 @@ export const site = {
     // Gallery del quartiere: 6 foto locali (01-06) + 6 Wikimedia Commons (07-12).
     // Le attribuzioni Wikimedia sono in public/images/quartiere/credits.json.
     gallery: [
-      { src: '/images/quartiere/01.jpg', alt: 'Stazione Lambrate FS',                      width: 1280, height: 720, layout: 'full' as const, caption: { it: 'Stazione FS Lambrate, a 2 minuti dalle case', en: 'Lambrate FS station, 2 minutes from the apartments' } },
+      { src: '/images/quartiere/01.jpg', alt: 'Stazione Lambrate FS',                      width: 1280, height: 720, layout: 'full' as const, caption: { it: 'Stazione FS Lambrate, a 6 minuti dalle case', en: 'Lambrate FS station, 6 minutes from the apartments' } },
       { src: '/images/quartiere/13.jpg', alt: 'Piazza Leonardo da Vinci · Politecnico di Milano', width: 1280, height: 960, layout: 'full' as const, caption: { it: 'Piazza Leonardo da Vinci · Politecnico di Milano', en: 'Piazza Leonardo da Vinci · Politecnico di Milano' } },
       { src: '/images/quartiere/03.jpg', alt: 'Ingresso M2 Lambrate',                       width: 800,  height: 1200, layout: 'tall' as const, caption: { it: 'Ingresso metropolitana M2 Lambrate', en: 'M2 metro entrance, Lambrate' } },
       { src: '/images/quartiere/07.jpg', alt: 'Politecnico di Milano · Campus Leonardo',    width: 1200, height: 900, layout: 'half' as const, caption: { it: 'Politecnico di Milano · Campus Leonardo', en: 'Politecnico di Milano · Leonardo Campus' } },
@@ -418,8 +418,8 @@ export const site = {
         title: { it: 'Una via tranquilla vicino a tutto', en: 'A quiet street close to everything' },
         body: [
           {
-            it: 'Via Grossich è a due minuti a piedi dalla metro M2 e dalla stazione FS di Lambrate, e a dieci minuti da Piazza Duomo. Da qui partono anche tram, autobus e il bus diretto per Linate.',
-            en: 'Via Grossich is a two-minute walk from the M2 metro and Lambrate railway station, and ten minutes from Piazza Duomo. Trams, buses and the direct bus to Linate airport also leave from here.',
+            it: 'Via Grossich è a due minuti a piedi dalla metro M2, a sei dalla stazione FS di Lambrate e a dieci minuti da Piazza Duomo. Da qui partono anche tram, autobus e il bus diretto per Linate.',
+            en: 'Via Grossich is a two-minute walk from the M2 metro, six minutes from Lambrate railway station and ten minutes from Piazza Duomo. Trams, buses and the direct bus to Linate airport also leave from here.',
           },
           {
             it: 'Il palazzo ha un giardino condominiale e le camere danno sull\'interno. La sera hai a pochi passi birrifici, trattorie e locali per l\'aperitivo.',
@@ -544,8 +544,8 @@ export const site = {
         title: { it: 'Comoda anche per chi arriva in gruppo', en: 'Easy for groups too' },
         body: [
           {
-            it: 'Via Buschi è a due minuti dalla metro M2 e dalla stazione FS di Lambrate. In dieci minuti siete in Piazza Duomo o alla Stazione Centrale, comodo quando ognuno arriva con un treno diverso.',
-            en: 'Via Buschi is two minutes from the M2 metro and Lambrate railway station. In ten minutes you are in Piazza Duomo or at Milano Centrale, which helps when everyone arrives on a different train.',
+            it: 'Via Buschi è a due minuti dalla metro M2 e a sei dalla stazione FS di Lambrate. In dieci minuti siete in Piazza Duomo o alla Stazione Centrale, comodo quando ognuno arriva con un treno diverso.',
+            en: 'Via Buschi is two minutes from the M2 metro and six from Lambrate railway station. In ten minutes you are in Piazza Duomo or at Milano Centrale, which helps when everyone arrives on a different train.',
           },
           {
             it: 'Per la spesa di un gruppo c\'è il Carrefour, aperto dalle 7 a mezzanotte. Intorno trovi anche Esselunga, farmacie, bar e ristoranti.',
@@ -633,7 +633,7 @@ export const site = {
   },
 
   // ─── FAQ ─────────────────────────────────────────────────────
-  // In home vengono mostrate solo le prime 4. Per l'elenco completo c'è /faq.
+  // In home vengono mostrate solo le prime 5. Per l'elenco completo c'è /faq.
   faq: {
     title: { it: 'Domande frequenti', en: 'Frequently asked questions' },
     items: [
@@ -647,8 +647,19 @@ export const site = {
       {
         q: { it: 'Quanto è vicina la metropolitana?', en: 'How close is the metro?' },
         a: {
-          it: 'A due minuti a piedi. Le tre case sono a meno di 200 metri dalla fermata M2 Lambrate (linea verde) e dalla stazione FS di Lambrate. Da lì il Duomo è a 10 minuti, la Stazione Centrale a 10 minuti.',
-          en: 'Two minutes on foot. The three apartments are less than 200 m from the M2 Lambrate metro stop (green line) and the Lambrate railway station. From there it\'s 10 minutes to the Duomo and 10 minutes to Milano Centrale.',
+          it: 'A due minuti a piedi. Le tre case sono a meno di 200 metri dalla fermata M2 Lambrate (linea verde). La stazione FS di Lambrate è a 6 minuti a piedi. Dalla metro il Duomo è a 10 minuti, la Stazione Centrale a 10 minuti.',
+          en: 'Two minutes on foot. The three apartments are less than 200 m from the M2 Lambrate metro stop (green line). Lambrate railway station is a 6-minute walk. From the metro it\'s 10 minutes to the Duomo and 10 minutes to Milano Centrale.',
+        },
+      },
+      {
+        q: { it: 'Lambrate è una zona sicura?', en: 'Is Lambrate a safe area?' },
+        a: {
+          it: 'Sì. È un quartiere universitario e residenziale, pieno di studenti, negozi e locali, con palazzi abitati tutto l\'anno. A Piola, una fermata di metro più in là, c\'è anche un supermercato aperto 24 ore su 24.',
+          en: 'Yes. It is a university and residential area, full of students, shops and bars, with buildings lived in all year. In Piola, one metro stop away, there is also a supermarket open 24 hours a day.',
+        },
+        link: {
+          href: '/lambrate-sicura',
+          label: { it: 'Com\'è davvero la zona', en: 'What the area is really like' },
         },
       },
       {
@@ -693,8 +704,8 @@ export const site = {
       {
         q: { it: 'C\'è il parcheggio?', en: 'Is there parking?' },
         a: {
-          it: 'In zona è facile parcheggiare gratuitamente sulla strada. In alternativa, sotto casa c\'è un parcheggio custodito a pagamento. Considera che con metro e treno a 2 minuti l\'auto a Milano è raramente necessaria.',
-          en: 'Free street parking is easy to find in the area. Alternatively, there is a paid guarded car park downstairs. Note that with metro and rail 2 minutes away, you rarely need a car in Milan.',
+          it: 'In zona è facile parcheggiare gratuitamente sulla strada. In alternativa, sotto casa c\'è un parcheggio custodito a pagamento. Considera che con la metro a 2 minuti e il treno a 6 l\'auto a Milano è raramente necessaria.',
+          en: 'Free street parking is easy to find in the area. Alternatively, there is a paid guarded car park downstairs. Note that with the metro 2 minutes away and trains 6 minutes away, you rarely need a car in Milan.',
         },
       },
       {

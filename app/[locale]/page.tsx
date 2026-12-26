@@ -77,7 +77,7 @@ export default async function HomePage({
       <SocialProof locale={validLocale} />
       <Neighborhood locale={validLocale} />
       <CTA locale={validLocale} />
-      <FAQ locale={validLocale} limit={4} />
+      <FAQ locale={validLocale} limit={5} />
       <Contact locale={validLocale} />
     </>
   )

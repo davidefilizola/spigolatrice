@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Container from '@/core/components/Container'
 import Section from '@/core/components/Section'
@@ -39,8 +40,8 @@ const TOPICS = [
     title: { it: 'Trasporti & aeroporti', en: 'Transport & airports' },
     paragraphs: [
       {
-        it: 'A due minuti a piedi trovi la **metro M2** (linea verde) di Lambrate e la **stazione FS di Lambrate**, una delle stazioni ferroviarie principali di Milano: regionali, intercity, alta velocità (Frecciarossa per Roma, Venezia, Torino, Bologna).',
-        en: 'Two minutes on foot from the **M2 metro** (green line) and **Lambrate railway station**, one of Milan\'s main rail hubs: regional, intercity and high-speed trains (Frecciarossa to Rome, Venice, Turin, Bologna).',
+        it: 'A due minuti a piedi trovi la **metro M2** (linea verde) di Lambrate e a sei la **stazione FS di Lambrate**, una delle stazioni ferroviarie principali di Milano: regionali, intercity, alta velocità (Frecciarossa per Roma, Venezia, Torino, Bologna).',
+        en: 'Two minutes on foot from the **M2 metro** (green line) and six from **Lambrate railway station**, one of Milan\'s main rail hubs: regional, intercity and high-speed trains (Frecciarossa to Rome, Venice, Turin, Bologna).',
       },
       {
         it: '**Aeroporti**: Linate ~15 min con bus diretto da piazza Bottini, Malpensa ~50 min col Malpensa Express dalla Stazione Centrale (10 min da casa), Bergamo Orio ~1h15 con bus diretto.',
@@ -57,8 +58,8 @@ const TOPICS = [
     title: { it: 'Servizi quotidiani', en: 'Daily services' },
     paragraphs: [
       {
-        it: 'Il **supermercato Carrefour** sotto casa è aperto dalle **7 a mezzanotte**, sette giorni su sette. Nelle vicinanze trovi anche Esselunga, Penny Market, farmacie aperte la sera, banche e uffici postali.',
-        en: 'The **Carrefour supermarket** nearby is open **7 a.m. to midnight**, seven days a week. Esselunga, Penny Market, late-night pharmacies, banks and post offices are also close by.',
+        it: 'Il **supermercato Carrefour** sotto casa è aperto dalle **7 a mezzanotte**, sette giorni su sette. A Piola, una fermata di metro più in là, ce n\'è uno aperto **24 ore su 24**. Nelle vicinanze trovi anche Esselunga, Penny Market, farmacie aperte la sera, banche e uffici postali.',
+        en: 'The **Carrefour supermarket** nearby is open **7 a.m. to midnight**, seven days a week. In Piola, one metro stop away, there is one open **24 hours a day**. Esselunga, Penny Market, late-night pharmacies, banks and post offices are also close by.',
       },
     ],
   },
@@ -209,6 +210,15 @@ export default async function QuartierePage({
                 </div>
               </article>
             ))}
+            <Link
+              href={`/${validLocale}/lambrate-sicura`}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 dark:text-amber-500 hover:underline"
+            >
+              {validLocale === 'it' ? 'Lambrate è una zona sicura? Leggi la nostra risposta' : 'Is Lambrate a safe area? Read our answer'}
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
           </div>
         </Container>
       </Section>
