@@ -1,6 +1,17 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // www → dominio principale, così Google vede una sola copia del sito.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.spigolatricedilambrate.com' }],
+        destination: 'https://spigolatricedilambrate.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   // Necessario per accedere al dev server da dispositivi della stessa LAN (es. telefono).
   // Aggiungere qui l'IP del Mac quando si vuole testare su mobile. Solo per `next dev`.
   allowedDevOrigins: ['192.168.1.172'],

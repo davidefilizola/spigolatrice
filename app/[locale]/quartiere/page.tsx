@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import Container from '@/core/components/Container'
 import Section from '@/core/components/Section'
 import { site } from '@/content/site'
+import { buildPageMetadata } from '@/core/lib/metadata'
 import { locales, isValidLocale, t, type Locale } from '@/core/lib/i18n'
 import QuartiereGallery from './QuartiereGallery'
 import PhotoCredits from './PhotoCredits'
@@ -20,26 +21,15 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const validLocale = locale as Locale
-  const title = t(site.neighborhood.title, validLocale)
-  const description = t(site.neighborhood.intro, validLocale)
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `${site.url}/${locale}/quartiere`,
-      images: [{ url: site.neighborhood.gallery[0].src, width: 1600, height: 900 }],
-      type: 'website',
-    },
-    alternates: {
-      canonical: `${site.url}/${locale}/quartiere`,
-      languages: {
-        it: `${site.url}/it/quartiere`,
-        en: `${site.url}/en/quartiere`,
-      },
-    },
-  }
+  const seo = site.seo.pages.quartiere
+  return buildPageMetadata({
+    locale: validLocale,
+    path: '/quartiere',
+    title: t(seo.title, validLocale),
+    absoluteTitle: true,
+    description: t(seo.description, validLocale),
+    image: site.neighborhood.gallery[0].src,
+  })
 }
 
 // Blocchi tematici della pagina, in ordine di scorrimento
@@ -175,7 +165,7 @@ export default async function QuartierePage({
         <div className="absolute inset-0">
           <Image
             src={heroImage.src}
-            alt={heroImage.alt}
+            alt={t(heroImage.caption, validLocale)}
             fill
             priority
             className="object-cover"

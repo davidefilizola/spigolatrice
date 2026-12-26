@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Lightbox from '@/core/components/Lightbox'
-import { type Locale } from '@/core/lib/i18n'
+import { t, type Locale } from '@/core/lib/i18n'
 import type { Property } from '@/content/site'
 
 interface Props {
@@ -23,7 +23,7 @@ export default function PropertyGallery({ images, locale }: Props) {
   // Faccio uno spread per ottenere un array mutabile compatibile.
   const mutable = images.map((i) => ({
     src: i.src,
-    alt: i.alt,
+    alt: t(i.alt, locale),
     width: i.width,
     height: i.height,
     caption: i.caption,
@@ -46,11 +46,11 @@ export default function PropertyGallery({ images, locale }: Props) {
               key={image.src}
               onClick={() => setLightboxIndex(i)}
               className={`relative overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 ${cls}`}
-              aria-label={`Apri ${image.alt}`}
+              aria-label={`${locale === 'it' ? 'Apri' : 'Open'} ${t(image.alt, locale)}`}
             >
               <Image
                 src={image.src}
-                alt={image.alt}
+                alt={t(image.alt, locale)}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 26vw"

@@ -4,7 +4,7 @@ import { locales } from '@/core/lib/i18n'
 
 /**
  * Sitemap XML auto-generata.
- * Include: home + /case/{slug} × 3 + /galleria + /quartiere + /faq + /cripto (it) | /crypto (en)
+ * Include: home + /case/{slug} × 3 + /galleria + /quartiere + /faq + /cripto + /privacy
  * per ogni locale, con alternates hreflang.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -44,8 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addPage((l) => `/${l}/faq`, 0.5, 'monthly')
 
   // Cripto (coerente con canonical/hreflang della pagina; l'alias
-  // /{locale}/crypto → /{locale}/cripto è gestito dal middleware)
+  // /{locale}/crypto → /{locale}/cripto è gestito da proxy.ts)
   addPage((l) => `/${l}/cripto`, 0.7, 'monthly')
+
+  // Informativa privacy
+  addPage((l) => `/${l}/privacy`, 0.1, 'yearly')
 
   return entries
 }

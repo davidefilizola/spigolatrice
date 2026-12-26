@@ -21,7 +21,7 @@ export default function GalleriaContent({ locale }: { locale: Locale }) {
       for (const img of p.gallery) {
         result.push({
           src: img.src,
-          alt: img.alt,
+          alt: t(img.alt, locale),
           width: img.width,
           height: img.height,
           caption: { it: t(p.name, 'it'), en: t(p.name, 'en') },
@@ -29,7 +29,7 @@ export default function GalleriaContent({ locale }: { locale: Locale }) {
       }
     }
     return result
-  }, [])
+  }, [locale])
 
   // Per ogni casa, indice di partenza nell'array globale (per il lightbox)
   const propertyOffsets = useMemo(() => {
@@ -104,11 +104,11 @@ export default function GalleriaContent({ locale }: { locale: Locale }) {
                       key={image.src}
                       onClick={() => setLightboxIndex(globalIndex)}
                       className={`relative overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 ${cls}`}
-                      aria-label={image.alt}
+                      aria-label={t(image.alt, locale)}
                     >
                       <Image
                         src={image.src}
-                        alt={image.alt}
+                        alt={t(image.alt, locale)}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 26vw"

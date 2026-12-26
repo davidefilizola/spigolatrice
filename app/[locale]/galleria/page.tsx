@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { site } from '@/content/site'
-import { locales, isValidLocale, type Locale } from '@/core/lib/i18n'
+import { buildPageMetadata } from '@/core/lib/metadata'
+import { locales, isValidLocale, t, type Locale } from '@/core/lib/i18n'
 import GalleriaContent from './GalleriaContent'
 
 export function generateStaticParams() {
@@ -16,27 +17,14 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const validLocale = locale as Locale
-  const title = validLocale === 'it' ? 'Galleria fotografica' : 'Photo gallery'
-  const description = validLocale === 'it'
-    ? 'Le foto delle tre case di Spigolatrice di Lambrate a Milano: camere, cucine, dettagli e il quartiere di Lambrate.'
-    : 'Photos of the three Spigolatrice di Lambrate homes in Milan: bedrooms, kitchens, details and the Lambrate neighbourhood.'
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${site.url}/${locale}/galleria`,
-      languages: {
-        it: `${site.url}/it/galleria`,
-        en: `${site.url}/en/galleria`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${site.url}/${locale}/galleria`,
-      type: 'website',
-    },
-  }
+  const seo = site.seo.pages.galleria
+  return buildPageMetadata({
+    locale: validLocale,
+    path: '/galleria',
+    title: t(seo.title, validLocale),
+    description: t(seo.description, validLocale),
+    image: site.properties[1].heroImage,
+  })
 }
 
 export default async function GalleriaPage({

@@ -89,8 +89,20 @@ export default function Footer({ locale }: FooterProps) {
           </div>
         </div>
 
-        <p className="mt-12 text-xs text-stone-400 dark:text-stone-600">
+        <p className="mt-12 text-xs text-stone-500 dark:text-stone-400">
+          {t(site.footer.cin, locale)}:{' '}
+          {site.properties.map((p) => `${t(p.name, locale)} ${p.cin}`).join(' · ')}
+        </p>
+
+        <p className="mt-3 text-xs text-stone-400 dark:text-stone-600">
           © {new Date().getFullYear()} {site.name}. {t(site.footer.rights, locale)}.{' '}
+          <Link
+            href={`/${locale}/privacy`}
+            className="hover:text-stone-700 dark:hover:text-stone-300 underline-offset-2 hover:underline transition-colors"
+          >
+            {t(site.footer.privacy, locale)}
+          </Link>
+          {' · '}
           <a
             href="https://webdesign.spigolatricedilambrate.com"
             target="_blank"

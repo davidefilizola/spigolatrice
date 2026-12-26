@@ -6,7 +6,8 @@ import Container from '@/core/components/Container'
 import Section from '@/core/components/Section'
 import WhatsAppButton from '@/core/components/WhatsAppButton'
 import { site } from '@/content/site'
-import { locales, isValidLocale, t, type Locale } from '@/core/lib/i18n'
+import { buildPageMetadata } from '@/core/lib/metadata'
+import { locales, isValidLocale, t, formatRating, type Locale } from '@/core/lib/i18n'
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -19,7 +20,7 @@ const COPY = {
     title: 'Affitti brevi a Milano pagabili in Bitcoin e criptovalute',
     intro: 'Spigolatrice di Lambrate è una delle poche realtà di affitti brevi a Milano che accetta pagamenti diretti in criptovaluta. Tre appartamenti nel quartiere universitario di Lambrate, a due passi dalla metro M2, prenotabili in BTC, ETH, USDC, USDT e altre coin su accordo diretto.',
     metaTitle: 'Affitto Milano Bitcoin · pagamento in cripto',
-    metaDescription: 'Affitti brevi a Milano pagabili in Bitcoin, Ethereum e stablecoin (USDC, USDT). Tre appartamenti nel quartiere di Lambrate. Crypto-friendly host: prenota in cripto, senza chargeback, con conferma rapida.',
+    metaDescription: 'Tre appartamenti a Milano Lambrate pagabili in Bitcoin, Ethereum, USDC e USDT. Scrivici date e casa: ti confermiamo disponibilità e importo.',
     acceptedTitle: 'Cosa accettiamo',
     accepted: [
       { name: 'Bitcoin (BTC)', desc: 'On-chain o Lightning per importi piccoli.' },
@@ -76,7 +77,7 @@ const COPY = {
     title: 'Short-stay rentals in Milan paid in Bitcoin & cryptocurrency',
     intro: 'Spigolatrice di Lambrate is one of the few short-stay rentals in Milan that accepts direct cryptocurrency payments. Three apartments in the Lambrate university district, steps from the M2 metro, bookable in BTC, ETH, USDC, USDT and other coins by direct arrangement.',
     metaTitle: 'Rent Milan with Bitcoin · crypto payment',
-    metaDescription: 'Short-stay rentals in Milan payable in Bitcoin, Ethereum and stablecoins (USDC, USDT). Three apartments in Lambrate. Crypto-friendly host: book with crypto, no chargebacks, fast confirmation.',
+    metaDescription: 'Three apartments in Milan Lambrate you can pay in Bitcoin, Ethereum, USDC and USDT. Send us dates and apartment: we confirm availability and price.',
     acceptedTitle: 'What we accept',
     accepted: [
       { name: 'Bitcoin (BTC)', desc: 'On-chain or Lightning for smaller amounts.' },
@@ -140,8 +141,12 @@ export async function generateMetadata({
   const validLocale = locale as Locale
   const c = COPY[validLocale]
   return {
-    title: c.metaTitle,
-    description: c.metaDescription,
+    ...buildPageMetadata({
+      locale: validLocale,
+      path: '/cripto',
+      title: c.metaTitle,
+      description: c.metaDescription,
+    }),
     keywords: validLocale === 'it'
       ? [
           'affitto milano bitcoin', 'affitto milano cripto', 'affitto italia cripto',
@@ -153,20 +158,6 @@ export async function generateMetadata({
           'milan airbnb bitcoin', 'cryptocurrency rental milan', 'crypto payment vacation rental',
           'bitcoin vacation rental italy', 'spigolatrice di lambrate crypto',
         ],
-    openGraph: {
-      title: c.metaTitle,
-      description: c.metaDescription,
-      url: `${site.url}/${locale}/cripto`,
-      images: [{ url: site.seo.ogImage, width: 1200, height: 630 }],
-      type: 'website',
-    },
-    alternates: {
-      canonical: `${site.url}/${locale}/cripto`,
-      languages: {
-        it: `${site.url}/it/cripto`,
-        en: `${site.url}/en/cripto`,
-      },
-    },
   }
 }
 
@@ -340,7 +331,7 @@ export default async function CriptoPage({
                     {t(p.name, validLocale)}
                   </h3>
                   <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-                    {p.features.guests} {validLocale === 'it' ? 'ospiti' : 'guests'} · ★ {p.ratings.overall.toFixed(2).replace('.', ',')}
+                    {p.features.guests} {validLocale === 'it' ? 'ospiti' : 'guests'} · ★ {formatRating(p.ratings.overall, validLocale)}
                   </p>
                 </div>
               </Link>

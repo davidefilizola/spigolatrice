@@ -5,7 +5,8 @@ import type { Metadata } from 'next'
 import Container from '@/core/components/Container'
 import Section from '@/core/components/Section'
 import { site } from '@/content/site'
-import { locales, isValidLocale, t, type Locale } from '@/core/lib/i18n'
+import { buildPageMetadata } from '@/core/lib/metadata'
+import { locales, isValidLocale, t, formatRating, type Locale } from '@/core/lib/i18n'
 import PropertyGallery from './PropertyGallery'
 
 export function generateStaticParams() {
@@ -28,26 +29,19 @@ export async function generateMetadata({
   const property = site.properties.find((p) => p.slug === slug)
   if (!property) return {}
   const validLocale = locale as Locale
-  const title = `${t(property.name, validLocale)} · ${property.address}`
-  const description = t(property.tagline, validLocale)
-  return {
-    title,
-    description,
-    openGraph: {
-      title: `${title} — ${site.name}`,
-      description,
-      url: `${site.url}/${locale}/case/${slug}`,
-      images: [{ url: property.heroImage, width: 1600, height: 900 }],
-      type: 'website',
-    },
-    alternates: {
-      canonical: `${site.url}/${locale}/case/${slug}`,
-      languages: {
-        it: `${site.url}/it/case/${slug}`,
-        en: `${site.url}/en/case/${slug}`,
-      },
-    },
-  }
+  const { overall, count } = property.ratings
+  const rating = formatRating(overall, validLocale)
+  const proof = validLocale === 'it'
+    ? `${rating} su Airbnb con ${count} recensioni.`
+    : `Rated ${rating} on Airbnb, ${count} reviews.`
+  return buildPageMetadata({
+    locale: validLocale,
+    path: `/case/${slug}`,
+    title: t(property.seo.title, validLocale),
+    absoluteTitle: true,
+    description: `${t(property.seo.description, validLocale)} ${proof}`,
+    image: property.heroImage,
+  })
 }
 
 export default async function CasePage({
@@ -66,9 +60,17 @@ export default async function CasePage({
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
     name: `${t(property.name, validLocale)} · ${site.name}`,
+    identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: property.cin },
     image: `${site.url}${property.heroImage}`,
     priceRange: '€80–€200',
     address: { '@type': 'PostalAddress', streetAddress: property.address, postalCode: property.postalCode, addressLocality: 'Milano', addressRegion: 'Lombardia', addressCountry: 'IT' },
+    containsPlace: {
+      '@type': 'Apartment',
+      numberOfBedrooms: property.features.bedrooms,
+      numberOfBathroomsTotal: property.features.bathrooms,
+      occupancy: { '@type': 'QuantitativeValue', maxValue: property.features.guests },
+      floorSize: { '@type': 'QuantitativeValue', value: property.features.sqm, unitCode: 'MTK' },
+    },
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: property.ratings.overall,
@@ -147,7 +149,7 @@ export default async function CasePage({
                 <path d="M10 1.5l2.7 5.5 6 .9-4.3 4.2 1 6L10 15.3 4.6 18l1-6L1.3 7.9l6-.9z" />
               </svg>
               <span className="tabular-nums font-medium">
-                {property.ratings.overall.toFixed(2).replace('.', ',')}
+                {formatRating(property.ratings.overall, validLocale)}
               </span>
               <span className="text-white/70">·</span>
               <span className="text-white/80">
@@ -193,7 +195,7 @@ export default async function CasePage({
               <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-100 mb-6 leading-tight">
                 {validLocale === 'it' ? 'Cosa troverai' : 'What you will find'}
               </h2>
-              <div className="prose prose-stone dark:prose-invert max-w-none">
+              <div className="space-y-4">
                 {property.longDescription.map((p, i) => (
                   <p key={i} className="text-stone-700 dark:text-stone-300 leading-relaxed">
                     {t(p, validLocale)}
@@ -237,6 +239,14 @@ export default async function CasePage({
                       <dd className="text-stone-900 dark:text-stone-100 font-medium">{t(property.features.outdoor, validLocale)}</dd>
                     </div>
                   )}
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone-500 dark:text-stone-400">Check-in, check-out</dt>
+                    <dd className="text-stone-900 dark:text-stone-100 font-medium text-right">{validLocale === 'it' ? 'A qualsiasi ora' : 'Any time'}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone-500 dark:text-stone-400">CIN</dt>
+                    <dd className="text-stone-900 dark:text-stone-100 font-medium text-right break-all">{property.cin}</dd>
+                  </div>
                 </dl>
 
                 <a
@@ -312,15 +322,24 @@ export default async function CasePage({
                 </span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-100 mb-6 leading-tight">
-                {t(site.neighborhood.title, validLocale)}
+                {t(property.area.title, validLocale)}
               </h2>
               <div className="space-y-4">
-                {site.neighborhood.body.map((p, i) => (
+                {property.area.body.map((p, i) => (
                   <p key={i} className="text-stone-700 dark:text-stone-300 leading-relaxed">
                     {t(p, validLocale)}
                   </p>
                 ))}
               </div>
+              <Link
+                href={`/${validLocale}/quartiere`}
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 dark:text-amber-500 hover:underline"
+              >
+                {validLocale === 'it' ? 'Scopri il quartiere di Lambrate' : 'Explore the Lambrate neighbourhood'}
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
             <div className="lg:col-span-2 relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md">
               <Image
@@ -354,7 +373,7 @@ export default async function CasePage({
                   <path d="M10 1.5l2.7 5.5 6 .9-4.3 4.2 1 6L10 15.3 4.6 18l1-6L1.3 7.9l6-.9z" />
                 </svg>
                 <span className="font-medium text-stone-900 dark:text-stone-100 tabular-nums">
-                  {property.ratings.overall.toFixed(2).replace('.', ',')}
+                  {formatRating(property.ratings.overall, validLocale)}
                 </span>
               </span>
               <span>·</span>
@@ -381,7 +400,7 @@ export default async function CasePage({
               <div key={key} className="text-sm">
                 <div className="text-stone-500 dark:text-stone-400">{label}</div>
                 <div className="font-serif text-2xl text-stone-900 dark:text-stone-100 tabular-nums">
-                  {property.ratings.breakdown[key].toFixed(1).replace('.', ',')}
+                  {formatRating(property.ratings.breakdown[key], validLocale, 1)}
                 </div>
               </div>
             ))}

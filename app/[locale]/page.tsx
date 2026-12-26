@@ -1,4 +1,4 @@
-import { isValidLocale, type Locale } from '@/core/lib/i18n'
+import { isValidLocale, t, type Locale } from '@/core/lib/i18n'
 import { notFound } from 'next/navigation'
 import { site } from '@/content/site'
 import Hero from '@/templates/informative/Hero'
@@ -43,7 +43,8 @@ export default async function HomePage({
     priceRange: '€80–€200',
     department: site.properties.map((p) => ({
       '@type': 'LodgingBusiness',
-      name: `${p.name.it} · ${site.name}`,
+      name: `${t(p.name, validLocale)} · ${site.name}`,
+      identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: p.cin },
       url: `${site.url}/${validLocale}/case/${p.slug}`,
       image: `${site.url}${p.heroImage}`,
       priceRange: '€80–€200',

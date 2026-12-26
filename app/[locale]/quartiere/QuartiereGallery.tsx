@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Lightbox, { type LightboxImage } from '@/core/components/Lightbox'
 import { site } from '@/content/site'
-import { type Locale } from '@/core/lib/i18n'
+import { t, type Locale } from '@/core/lib/i18n'
 
 interface Props {
   locale: Locale
@@ -18,7 +18,7 @@ export default function QuartiereGallery({ locale }: Props) {
   const images = site.neighborhood.gallery
   const lightboxImages: LightboxImage[] = images.map((g) => ({
     src: g.src,
-    alt: g.alt,
+    alt: t(g.caption, locale),
     width: g.width,
     height: g.height,
     caption: g.caption,
@@ -41,11 +41,11 @@ export default function QuartiereGallery({ locale }: Props) {
               key={image.src}
               onClick={() => setLightboxIndex(i)}
               className={`relative overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 ${cls}`}
-              aria-label={`Apri ${image.alt}`}
+              aria-label={`${locale === 'it' ? 'Apri' : 'Open'} ${t(image.caption, locale)}`}
             >
               <Image
                 src={image.src}
-                alt={image.alt}
+                alt={t(image.caption, locale)}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 26vw"

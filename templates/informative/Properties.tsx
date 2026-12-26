@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import Container from '@/core/components/Container'
 import Section, { staggerItem } from '@/core/components/Section'
 import { site } from '@/content/site'
-import { t, type Locale } from '@/core/lib/i18n'
+import { t, formatRating, type Locale } from '@/core/lib/i18n'
 
 interface PropertiesProps {
   locale: Locale
@@ -61,7 +61,7 @@ export default function Properties({ locale }: PropertiesProps) {
                     <svg className="h-3.5 w-3.5 fill-amber-500" viewBox="0 0 20 20">
                       <path d="M10 1.5l2.7 5.5 6 .9-4.3 4.2 1 6L10 15.3 4.6 18l1-6L1.3 7.9l6-.9z" />
                     </svg>
-                    <span className="tabular-nums">{property.ratings.overall.toFixed(2).replace('.', ',')}</span>
+                    <span className="tabular-nums">{formatRating(property.ratings.overall, locale)}</span>
                     <span className="text-stone-500 dark:text-stone-400">·</span>
                     <span className="text-stone-500 dark:text-stone-400 tabular-nums">{property.ratings.count}</span>
                   </span>

@@ -66,23 +66,75 @@ const allKeywords: Record<Locale, string[]> = {
   ],
 }
 
+interface PageMetadataInput {
+  locale: Locale
+  /** Path senza locale, es. '/faq' o '/case/buschi'. */
+  path: string
+  title: string
+  description: string
+  /** Se true il titolo resta com'è, senza "| Spigolatrice di Lambrate" in coda. */
+  absoluteTitle?: boolean
+  /** Path dell'immagine per le anteprime social. Default: logo. */
+  image?: string
+}
+
+/**
+ * Metadata completi di una pagina interna: canonical, hreflang (con x-default)
+ * e anteprime social proprie. Senza, le anteprime ereditano quelle della home.
+ */
+export function buildPageMetadata({
+  locale,
+  path,
+  title,
+  description,
+  absoluteTitle = false,
+  image,
+}: PageMetadataInput): Metadata {
+  const url = `${site.url}/${locale}${path}`
+  const socialTitle = absoluteTitle ? title : `${title} | ${site.name}`
+  const images = image
+    ? [{ url: image, alt: title }]
+    : [{ url: site.seo.ogImage, width: 1200, height: 630, alt: site.name }]
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        it: `${site.url}/it${path}`,
+        en: `${site.url}/en${path}`,
+        'x-default': `${site.url}/it${path}`,
+      },
+    },
+    openGraph: {
+      title: socialTitle,
+      description,
+      url,
+      siteName: site.name,
+      locale: ogLocale[locale],
+      alternateLocale: Object.values(ogLocale).filter((l) => l !== ogLocale[locale]),
+      type: 'website',
+      images,
+    },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, images: images.map((i) => i.url) },
+  }
+}
+
 /**
  * Metadata base per il layout per-locale.
  * Le singole pagine sovrascrivono title/description via generateMetadata.
  */
 export function buildMetadata(locale: Locale): Metadata {
   const description = baseDescriptionByLocale[locale]
-  // Titolo "nudo" per il tag <title> (il template del layout aggiunge "| brand"
-  // una sola volta, niente brand doppio) e titolo "completo" col brand per i
-  // social (OpenGraph/Twitter), dove og:site_name da solo non basta.
-  const titleBare = locale === 'it'
-    ? 'Affitti brevi a Milano · Lambrate'
-    : 'Short-stay rentals in Milan · Lambrate'
-  const titleFull = `${site.name} — ${titleBare}`
+  // Titolo della home, completo (absolute: nessun template lo allunga).
+  // Le pagine interne aggiungono il brand in coda con il template.
+  const homeTitle = locale === 'it'
+    ? 'Affitti brevi a Milano Lambrate, 3 appartamenti | Spigolatrice'
+    : 'Short-stay apartments in Milan Lambrate, 3 homes | Spigolatrice'
 
   return {
     metadataBase: new URL(site.url),
-    title: { default: titleBare, template: `%s | ${site.name}` },
+    title: { absolute: homeTitle, template: `%s | ${site.name}` },
     description,
     keywords: allKeywords[locale],
     applicationName: site.name,
@@ -91,7 +143,7 @@ export function buildMetadata(locale: Locale): Metadata {
     publisher: 'Spigolatrice di Lambrate',
     formatDetection: { telephone: true, address: true, email: true },
     openGraph: {
-      title: titleFull,
+      title: homeTitle,
       description,
       url: `${site.url}/${locale}`,
       siteName: site.name,
@@ -102,7 +154,7 @@ export function buildMetadata(locale: Locale): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: titleFull,
+      title: homeTitle,
       description,
       images: [site.seo.ogImage],
     },

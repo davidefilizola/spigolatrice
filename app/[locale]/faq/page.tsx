@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Container from '@/core/components/Container'
 import FAQ from '@/core/components/FAQ'
 import { site } from '@/content/site'
+import { buildPageMetadata } from '@/core/lib/metadata'
 import { locales, isValidLocale, t, type Locale } from '@/core/lib/i18n'
 
 export function generateStaticParams() {
@@ -17,20 +18,13 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isValidLocale(locale)) return {}
   const validLocale = locale as Locale
-  const title = t(site.faq.title, validLocale)
-  return {
-    title,
-    description: validLocale === 'it'
-      ? 'Tutte le risposte alle domande più frequenti su Spigolatrice di Lambrate.'
-      : 'All the answers to the most common questions about Spigolatrice di Lambrate.',
-    alternates: {
-      canonical: `${site.url}/${locale}/faq`,
-      languages: {
-        it: `${site.url}/it/faq`,
-        en: `${site.url}/en/faq`,
-      },
-    },
-  }
+  const seo = site.seo.pages.faq
+  return buildPageMetadata({
+    locale: validLocale,
+    path: '/faq',
+    title: t(seo.title, validLocale),
+    description: t(seo.description, validLocale),
+  })
 }
 
 export default async function FaqPage({

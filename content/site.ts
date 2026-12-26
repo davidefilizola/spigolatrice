@@ -1,3 +1,5 @@
+import { fotoCase } from './foto'
+
 /**
  * Unica fonte di verità del sito Spigolatrice di Lambrate.
  * Tre appartamenti in affitto breve a Milano, quartiere universitario Lambrate.
@@ -43,6 +45,31 @@ export const site = {
       'milano politecnico alloggio',
     ],
     ogImage: '/images/logo-og.png',
+    // Titolo e descrizione delle pagine interne nei risultati di ricerca.
+    // Quelli delle case stanno dentro ogni property (campo `seo`).
+    pages: {
+      galleria: {
+        title: { it: 'Foto degli appartamenti a Lambrate', en: 'Photos of our Lambrate apartments' },
+        description: {
+          it: 'Le foto dei tre appartamenti a Milano Lambrate: camere, cucine, bagni, la terrazza di Casa Grossich e il balcone di Casa Buschi.',
+          en: 'Photos of our three apartments in Milan Lambrate: bedrooms, kitchens, bathrooms, the Grossich terrace and the Buschi balcony.',
+        },
+      },
+      quartiere: {
+        title: { it: 'Lambrate, Milano: che zona è? Guida al quartiere', en: 'Lambrate, Milan: what is the area like? Local guide' },
+        description: {
+          it: 'Com\'è la zona Lambrate a Milano: sicurezza, metro M2, aeroporti, supermercati, locali, Politecnico e Fuorisalone, raccontati da chi ospita in zona.',
+          en: 'What Lambrate in Milan is like: safety, M2 metro, airports, supermarkets, bars, Politecnico and Design Week, told by your local hosts.',
+        },
+      },
+      faq: {
+        title: { it: 'Check-in, metro, parcheggio: le FAQ', en: 'Check-in, metro, parking: FAQ' },
+        description: {
+          it: 'Orari di check-in e check-out, metro, aeroporti, parcheggio, animali, bambini e pagamenti: le risposte sui nostri appartamenti a Milano Lambrate.',
+          en: 'Check-in and check-out times, metro, airports, parking, pets, children and payments: answers about our apartments in Milan Lambrate.',
+        },
+      },
+    },
   },
 
   // ─── Navigazione ─────────────────────────────────────────────
@@ -81,8 +108,8 @@ export const site = {
         en: "Spigolatrice di Lambrate was born from Pamela's love for her city and for hospitality. For more than ten years we have hosted travellers, students, families and professionals visiting Milan. Today we run three apartments, all in Milan's Lambrate university district — each with its own personality.",
       },
       {
-        it: 'Tre case "amate dagli ospiti" su Airbnb, con valutazioni medie tra 4,92 e 4,99 stelle. La differenza la fa l\'attenzione ai dettagli: check-in flessibile, comunicazione in tempo reale, case sempre pulite e attrezzate con tutto il necessario.',
-        en: 'Three "Guest Favorite" homes on Airbnb, with average ratings between 4.92 and 4.99. The difference is in the details: flexible check-in, real-time communication, spotless homes equipped with everything you need.',
+        it: 'Tre case "amate dagli ospiti" su Airbnb, con valutazioni medie tra 4,92 e 4,98 stelle. La differenza la fa l\'attenzione ai dettagli: check-in flessibile, comunicazione in tempo reale, case sempre pulite e attrezzate con tutto il necessario.',
+        en: 'Three "Guest Favorite" homes on Airbnb, with average ratings between 4.92 and 4.98. The difference is in the details: flexible check-in, real-time communication, spotless homes equipped with everything you need.',
       },
     ],
   },
@@ -184,7 +211,7 @@ export const site = {
   // + mosaico di post-it scritti a mano lasciati dagli ospiti
   socialProof: {
     eyebrow: { it: 'Amati dagli ospiti', en: 'Guest favourites' },
-    title: { it: '3 case, oltre 300 recensioni', en: '3 homes, over 300 reviews' },
+    title: { it: '3 case, oltre 350 recensioni', en: '3 homes, over 350 reviews' },
     intro: {
       it: 'Le nostre tre case sono tra le più apprezzate di Airbnb a Milano. Quello che ci rende felici, però, sono i biglietti che gli ospiti lasciano sul muro.',
       en: 'Our three homes are among Airbnb\'s top-rated in Milan. What makes us happy, though, are the handwritten notes guests leave on the wall.',
@@ -197,10 +224,10 @@ export const site = {
       { property: 'donegani' as const, author: 'Christiane' },
     ],
     postit: [
-      { src: '/images/postit/01.jpg', alt: 'Cuore Kinder, biglietto ospite',     tilt: -3 },
-      { src: '/images/postit/02.jpg', alt: 'Biglietto Veena & Venkat',           tilt: 2  },
-      { src: '/images/postit/03.jpg', alt: 'Biglietto Superhost',                tilt: -2 },
-      { src: '/images/postit/04.jpg', alt: 'Guestbook con disegni dei bambini',  tilt: 4  },
+      { src: '/images/postit/01.jpg', alt: { it: 'Biglietti di ringraziamento lasciati dagli ospiti', en: 'Thank-you notes left by guests' }, tilt: -3 },
+      { src: '/images/postit/02.jpg', alt: { it: 'Biglietto di ringraziamento di Veena e Venkat', en: 'Thank-you note from Veena and Venkat' }, tilt: 2  },
+      { src: '/images/postit/03.jpg', alt: { it: 'Biglietto di un ospite per la Superhost', en: 'Guest note for the Superhost' }, tilt: -2 },
+      { src: '/images/postit/04.jpg', alt: { it: 'Biglietto di una famiglia con il disegno di un bambino', en: 'Family note with a child\'s drawing' }, tilt: 4  },
     ],
     ctaLabel: { it: 'Leggi tutte le recensioni su Airbnb', en: 'Read all reviews on Airbnb' },
   },
@@ -214,7 +241,15 @@ export const site = {
       name: { it: 'Casa Donegani', en: 'Donegani Apartment' },
       address: 'Piazza Donegani, Milano',
       postalCode: '20133',
+      cin: 'IT015146C26UM87T2O',
       airbnbUrl: 'https://airbnb.com/h/spigolatrice3',
+      seo: {
+        title: { it: 'Appartamento a Lambrate per 4, zona Politecnico | Casa Donegani', en: 'Milan apartment near Politecnico, sleeps 4 | Donegani' },
+        description: {
+          it: 'Appartamento di 50 mq in Piazza Donegani, Milano: camera grande, cucina abitabile, WiFi, self check-in. Fino a 4 ospiti.',
+          en: '50 sqm renovated apartment in Piazza Donegani, Milan: large bedroom, eat-in kitchen, Wi-Fi, self check-in. Sleeps up to 4.',
+        },
+      },
       cardImage: '/images/case/donegani/01.jpg',
       heroImage: '/images/case/donegani/02.jpg',
       tagline: {
@@ -226,7 +261,7 @@ export const site = {
         bedrooms: 1,
         beds: { it: '1 camera grande fino a 4 persone', en: '1 large bedroom up to 4 people' },
         bathrooms: 1,
-        sqm: undefined as number | undefined,
+        sqm: 50 as number | undefined,
         outdoor: undefined as { it: string; en: string } | undefined,
       },
       amenities: [
@@ -235,27 +270,50 @@ export const site = {
         { it: 'Asciugatrice', en: 'Dryer' },
         { it: 'Riscaldamento', en: 'Heating' },
         { it: 'Ventilatori a soffitto', en: 'Ceiling fans' },
+        { it: 'Lavastoviglie', en: 'Dishwasher' },
         { it: 'Cucina attrezzata', en: 'Fully equipped kitchen' },
         { it: 'Asciugamani e lenzuola', en: 'Towels and linens' },
         { it: 'Ascensore', en: 'Elevator' },
       ],
       longDescription: [
         {
-          it: 'Casa molto carina, ristrutturata da poco da un architetto esperto di design. C\'è una stanza da letto grande dove possono dormire fino a 4 persone, una bella cucina vivibile e un bagno.',
-          en: "A very pretty home, recently renovated by an architect with a design eye. There is one large bedroom that sleeps up to four people, a generous kitchen and a bathroom.",
+          it: 'Cinquanta metri quadri ristrutturati da poco da un architetto, in un palazzo con ascensore. È la casa giusta per una coppia, una famiglia piccola o chi viene a Milano per studio o lavoro.',
+          en: 'Fifty square metres recently renovated by an architect, in a building with a lift. It suits a couple, a small family or anyone coming to Milan for study or work.',
         },
         {
-          it: 'L\'appartamento è nel quartiere universitario, con negozi, supermercati, bar, farmacie e ristoranti a due passi. La metropolitana è a due minuti, il modo migliore per muoversi a Milano. In dieci minuti si raggiunge Piazza Duomo.',
-          en: 'The apartment sits in the university district, with shops, supermarkets, bars, pharmacies and restaurants on the doorstep. The metro is two minutes away — the best way to get around Milan. Piazza Duomo is a ten-minute ride.',
+          it: 'La camera è grande e ha due zone: il letto matrimoniale in ferro battuto e, accanto alla finestra, un divano letto per altre due persone. Ci si dorme fino in quattro. Ci sono anche l\'armadio con specchio, la TV e il ventilatore a soffitto.',
+          en: 'The bedroom is large and has two areas: a wrought-iron double bed and, by the window, a daybed for two more people. It sleeps up to four. There is also a wardrobe with mirror, a TV and a ceiling fan.',
         },
         {
-          it: 'La casa è completamente attrezzata. C\'è tutto per la cucina; gli ospiti ricevono asciugamani, lenzuola e coperte; in bagno trovate saponi e bagnoschiuma.',
-          en: "The home is fully equipped. The kitchen has everything you need; guests receive towels, sheets and blankets; the bathroom is stocked with soap and shower gel.",
+          it: 'La cucina è abitabile, con tavolo da pranzo, piano cottura, microonde, frigorifero e lavastoviglie. Puoi cucinare e mangiare con calma, senza cercare un ristorante ogni sera.',
+          en: 'The eat-in kitchen has a dining table, hob, microwave, fridge and dishwasher. You can cook and eat at your own pace, without looking for a restaurant every night.',
+        },
+        {
+          it: 'Il bagno ha la doccia con finestra. In casa trovi lavatrice e asciugatrice, e già pronti asciugamani, lenzuola, coperte, sapone e bagnoschiuma.',
+          en: 'The bathroom has a shower with a window. There is a washing machine and a dryer, and you will find towels, sheets, blankets, soap and shower gel ready for you.',
         },
       ],
+      // Testo della sezione "La zona", scritto per questa casa.
+      area: {
+        title: { it: 'A piedi dal Politecnico e da Città Studi', en: 'Walk to Politecnico and Città Studi' },
+        body: [
+          {
+            it: 'Piazza Donegani è tra la stazione di Lambrate e Città Studi. A piedi arrivi al Politecnico, Campus Leonardo, all\'Università Statale e al CNR: è comoda per studenti, ricercatori e per chi viene per un esame o un convegno.',
+            en: 'Piazza Donegani sits between Lambrate station and Città Studi. You can walk to Politecnico\'s Leonardo Campus, Università Statale and the CNR, which makes it handy for students, researchers and anyone here for an exam or a conference.',
+          },
+          {
+            it: 'Sono vicini anche l\'Istituto Nazionale dei Tumori, l\'Istituto Neurologico Besta e l\'Istituto Clinico Città Studi. Se accompagni un familiare per una visita, qui hai una cucina, una lavatrice e orari liberi.',
+            en: 'Istituto Nazionale dei Tumori, Istituto Neurologico Besta and Istituto Clinico Città Studi are also nearby. If you are with a relative for a medical visit, here you have a kitchen, a washing machine and no fixed hours.',
+          },
+          {
+            it: 'La metro M2 di Lambrate è a due minuti e Piazza Duomo a dieci. Intorno trovi supermercati, farmacie, bar e ristoranti.',
+            en: 'The Lambrate M2 metro is two minutes away and Piazza Duomo ten. Supermarkets, pharmacies, bars and restaurants are all around.',
+          },
+        ],
+      },
       ratings: {
-        overall: 4.99,
-        count: 91,
+        overall: 4.98,
+        count: 116,
         topPercent: 1,
         breakdown: { cleanliness: 5.0, accuracy: 5.0, checkin: 5.0, communication: 5.0, location: 4.9, value: 5.0 },
       },
@@ -292,7 +350,7 @@ export const site = {
         },
       ],
       // Tutte le foto della casa, in ordine narrativo. Layout per la pagina /galleria
-      gallery: buildGallery('donegani', 33),
+      gallery: buildGallery('donegani'),
     },
 
     // ─── GROSSICH ──────────────────────────────────────────────
@@ -301,7 +359,15 @@ export const site = {
       name: { it: 'Casa Grossich', en: 'Grossich Apartment' },
       address: 'Via Grossich, Milano',
       postalCode: '20131',
+      cin: 'IT015146C2HYBSXS34',
       airbnbUrl: 'https://airbnb.com/h/spigolatrice2',
+      seo: {
+        title: { it: 'Appartamento con terrazza a Lambrate, 5 ospiti | Casa Grossich', en: 'Milan apartment with terrace, sleeps 5 | Grossich, Lambrate' },
+        description: {
+          it: '65 mq, due camere e grande terrazza in Via Grossich, Milano Lambrate. Aria condizionata, lavastoviglie. Fino a 5 ospiti.',
+          en: '65 sqm, two bedrooms and a large terrace in Via Grossich, Milan Lambrate. Air conditioning, dishwasher. Sleeps up to 5.',
+        },
+      },
       cardImage: '/images/case/grossich/01.jpg',
       heroImage: '/images/case/grossich/02.jpg',
       tagline: {
@@ -313,7 +379,7 @@ export const site = {
         bedrooms: 2,
         beds: { it: '1 matrimoniale + 1 singolo · 2 singoli nell\'altra camera', en: '1 double + 1 single · 2 singles in the other room' },
         bathrooms: 1,
-        sqm: undefined as number | undefined,
+        sqm: 65 as number | undefined,
         outdoor: { it: 'Ampia terrazza', en: 'Large terrace' } as { it: string; en: string } | undefined,
       },
       amenities: [
@@ -331,21 +397,43 @@ export const site = {
       ],
       longDescription: [
         {
-          it: 'Casa accogliente e moderna, finemente ristrutturata. Due camere da letto, cucina completamente attrezzata, bagno e una grande terrazza con tavolino e sedie. In una delle due camere c\'è un letto matrimoniale e un terzo letto singolo; nell\'altra è possibile avere due letti singoli. Si arriva fino a cinque persone.',
-          en: 'A cosy, modern, finely renovated home. Two bedrooms, fully equipped kitchen, bathroom and a large terrace with table and chairs. One bedroom has a double bed and a third single bed; the other can be set up with two singles. Sleeps up to five.',
+          it: 'Sessantacinque metri quadri con due camere e una grande terrazza affacciata sul verde del cortile. È una casa molto silenziosa, adatta a una famiglia o a due coppie di amici.',
+          en: 'Sixty-five square metres with two bedrooms and a large terrace over the green courtyard. It is a very quiet home, good for a family or two couples of friends.',
         },
         {
-          it: 'In cucina trovate bollitore, microonde, macchina del caffè, fornelli, frigorifero, lavastoviglie e pentole. In bagno doccia, bidet, lavatrice e asciugatrice, shampoo, bagnoschiuma e phon. L\'aria condizionata è in tutte e due le camere.',
-          en: "The kitchen has kettle, microwave, coffee machine, hob, fridge, dishwasher and cookware. The bathroom has shower, bidet, washer and dryer, shampoo, shower gel and hair dryer. Air conditioning runs in both bedrooms.",
+          it: 'La camera principale ha il letto matrimoniale a baldacchino, un terzo letto singolo e la porta finestra sulla terrazza. Nella seconda camera ci sono due letti singoli. Si arriva fino a cinque persone, e l\'aria condizionata è in tutte e due le stanze.',
+          en: 'The main bedroom has a canopy double bed, a third single bed and a French window to the terrace. The second bedroom has two single beds. It sleeps up to five, with air conditioning in both rooms.',
         },
         {
-          it: 'L\'appartamento è molto silenzioso, ideale per godersi Milano dopo una giornata fuori. È nel quartiere universitario, a due minuti dalla metropolitana M2 e a dieci minuti da Piazza Duomo.',
-          en: 'The apartment is very quiet, ideal to unwind after a day out in Milan. It sits in the university district, two minutes from the M2 metro and ten from Piazza Duomo.',
+          it: 'La terrazza ha tavolino e sedie e guarda gli alberi: va bene per la colazione, per leggere o per lavorare un\'ora all\'aperto.',
+          en: 'The terrace has a table and chairs and looks onto the trees. It is a good spot for breakfast, reading or an hour of work outdoors.',
+        },
+        {
+          it: 'In cucina trovi lavastoviglie, forno, microonde, bollitore e macchina del caffè. In bagno ci sono doccia, lavatrice e asciugatrice, phon, shampoo e bagnoschiuma. Ci sono anche asse e ferro da stiro.',
+          en: 'The kitchen has a dishwasher, oven, microwave, kettle and coffee machine. The bathroom has a shower, washer and dryer, hair dryer, shampoo and shower gel. An iron and ironing board are there too.',
         },
       ],
+      // Testo della sezione "La zona", scritto per questa casa.
+      area: {
+        title: { it: 'Una via tranquilla vicino a tutto', en: 'A quiet street close to everything' },
+        body: [
+          {
+            it: 'Via Grossich è a due minuti a piedi dalla metro M2 e dalla stazione FS di Lambrate, e a dieci minuti da Piazza Duomo. Da qui partono anche tram, autobus e il bus diretto per Linate.',
+            en: 'Via Grossich is a two-minute walk from the M2 metro and Lambrate railway station, and ten minutes from Piazza Duomo. Trams, buses and the direct bus to Linate airport also leave from here.',
+          },
+          {
+            it: 'Il palazzo ha un giardino condominiale e le camere danno sull\'interno. La sera hai a pochi passi birrifici, trattorie e locali per l\'aperitivo.',
+            en: 'The building has a shared garden and the bedrooms face the inner side. In the evening, craft breweries, trattorias and aperitivo bars are a short walk away.',
+          },
+          {
+            it: 'Arrivi a piedi anche in via Ventura, cuore del Fuorisalone a Lambrate, e all\'East Market con il suo vintage e lo street food.',
+            en: 'You can also walk to Via Ventura, the heart of Design Week in Lambrate, and to East Market for vintage and street food.',
+          },
+        ],
+      },
       ratings: {
         overall: 4.92,
-        count: 103,
+        count: 118,
         topPercent: 10,
         breakdown: { cleanliness: 4.9, accuracy: 4.9, checkin: 5.0, communication: 5.0, location: 4.9, value: 4.9 },
       },
@@ -387,7 +475,7 @@ export const site = {
           text: 'Excelente espaço. Anfitriã dedicada. Localização perfeita para se deslocar por Milão. Ambiente muito tranquilo e familiar. Metrô a poucos passos.',
         },
       ],
-      gallery: buildGallery('grossich', 35),
+      gallery: buildGallery('grossich'),
     },
 
     // ─── BUSCHI ────────────────────────────────────────────────
@@ -396,19 +484,27 @@ export const site = {
       name: { it: 'Casa Buschi', en: 'Buschi Apartment' },
       address: 'Via Averardo Buschi, Milano',
       postalCode: '20131',
+      cin: 'IT015146C2KQW7W5CR',
       airbnbUrl: 'https://airbnb.com/h/spigolatrice1',
+      seo: {
+        title: { it: 'Appartamento per gruppi a Milano Lambrate, 7 posti | Casa Buschi', en: 'Milan apartment for groups, sleeps 7 | Buschi, Lambrate' },
+        description: {
+          it: '80 mq con due camere, cucina grande e balcone in Via Buschi, Milano Lambrate. Per famiglie e gruppi fino a 7 ospiti.',
+          en: '80 sqm with two bedrooms, a large kitchen and balcony in Via Buschi, Milan Lambrate. For families and groups of up to 7.',
+        },
+      },
       cardImage: '/images/case/buschi/13.jpg',
       heroImage: '/images/case/buschi/13.jpg',
       tagline: {
-        it: '70 mq spaziosi, due camere flessibili, fino a sette ospiti. Perfetta per gruppi e famiglie.',
-        en: '70 sqm of space, two flexible bedrooms, sleeps up to seven. Perfect for groups and families.',
+        it: '80 mq spaziosi, due camere flessibili, fino a sette ospiti. Perfetta per gruppi e famiglie.',
+        en: '80 sqm of space, two flexible bedrooms, sleeps up to seven. Perfect for groups and families.',
       },
       features: {
         guests: 7,
         bedrooms: 2,
         beds: { it: '1 matrimoniale + 1 singolo · fino a 4 letti nell\'altra camera', en: '1 double + 1 single · up to 4 beds in the other room' },
         bathrooms: 1,
-        sqm: 70 as number | undefined,
+        sqm: 80 as number | undefined,
         outdoor: { it: 'Balcone', en: 'Balcony' } as { it: string; en: string } | undefined,
       },
       amenities: [
@@ -418,6 +514,7 @@ export const site = {
         { it: 'Asciugatrice', en: 'Dryer' },
         { it: 'Riscaldamento', en: 'Heating' },
         { it: 'Cucina ampia attrezzata', en: 'Large fully equipped kitchen' },
+        { it: 'Vasca da bagno', en: 'Bathtub' },
         { it: 'Ferro da stiro', en: 'Iron' },
         { it: 'Phon', en: 'Hair dryer' },
         { it: 'Balcone con sedie e tavolino', en: 'Balcony with table and chairs' },
@@ -426,21 +523,43 @@ export const site = {
       ],
       longDescription: [
         {
-          it: 'Spaziosa e accogliente, circa 70 metri quadrati. Due camere da letto, una cucina grande, bagno e balcone. In una delle camere c\'è un letto matrimoniale ed è possibile aggiungere un letto singolo; nell\'altra puoi scegliere la soluzione con 2, 3 o 4 letti, singoli o matrimoniali. Si arriva fino a sette persone.',
-          en: 'Spacious and welcoming, about 70 square metres. Two bedrooms, a large kitchen, bathroom and balcony. One bedroom has a double bed and an optional single bed; the other can be set up with two, three or four beds — single or double. Sleeps up to seven.',
+          it: 'Ottanta metri quadri per stare insieme: due camere, una cucina grande, il bagno con la vasca, un ripostiglio e il balcone. È la più grande delle tre case e ci si dorme fino in sette.',
+          en: 'Eighty square metres to spend time together: two bedrooms, a large kitchen, a bathroom with bathtub, a storage room and a balcony. It is the largest of our three homes and sleeps up to seven.',
         },
         {
-          it: 'La cucina e il bagno sono ampi: è possibile pranzare insieme fino a sette persone. C\'è un bel balcone attrezzato. Trovate tutto il necessario in cucina e in bagno: shampoo, bagnoschiuma, asciugamani, asse e ferro da stiro.',
-          en: 'The kitchen and bathroom are both large — you can comfortably dine seven at the table. There is a nice furnished balcony. Everything is provided in the kitchen and bathroom: shampoo, shower gel, towels, iron and ironing board.',
+          it: 'Nella prima camera c\'è un letto matrimoniale in ferro battuto, e si può aggiungere un singolo. Nella seconda scegli tu: due, tre o quattro letti, singoli o matrimoniali. Scrivici chi siete e prepariamo la combinazione giusta.',
+          en: 'The first bedroom has a wrought-iron double bed, and we can add a single. In the second you choose: two, three or four beds, single or double. Tell us who is coming and we will set up the right mix.',
         },
         {
-          it: 'Nel quartiere universitario, a due minuti dalla metropolitana M2 di Lambrate e dieci minuti da Piazza Duomo. Ideale per gruppi, famiglie numerose e amici in viaggio.',
-          en: "In the university district, two minutes from M2 Lambrate metro and ten minutes from Piazza Duomo. Ideal for groups, larger families and friends travelling together.",
+          it: 'In cucina si mangia in sette allo stesso tavolo. Ci sono fornelli, forno, microonde, bollitore, moka e una TV. La porta finestra dà sul balcone, con tavolino e sedie.',
+          en: 'Seven people can eat at the same table in the kitchen. There is a hob, oven, microwave, kettle, moka pot and a TV. The French window opens onto the balcony, with a small table and chairs.',
+        },
+        {
+          it: 'La casa ha aria condizionata, WiFi veloce, lavatrice e asciugatrice. Su una parete ci sono i biglietti lasciati dagli ospiti: se ti va, aggiungi il tuo.',
+          en: 'The home has air conditioning, fast Wi-Fi, a washing machine and a dryer. One wall is covered with notes left by guests: feel free to add yours.',
         },
       ],
+      // Testo della sezione "La zona", scritto per questa casa.
+      area: {
+        title: { it: 'Comoda anche per chi arriva in gruppo', en: 'Easy for groups too' },
+        body: [
+          {
+            it: 'Via Buschi è a due minuti dalla metro M2 e dalla stazione FS di Lambrate. In dieci minuti siete in Piazza Duomo o alla Stazione Centrale, comodo quando ognuno arriva con un treno diverso.',
+            en: 'Via Buschi is two minutes from the M2 metro and Lambrate railway station. In ten minutes you are in Piazza Duomo or at Milano Centrale, which helps when everyone arrives on a different train.',
+          },
+          {
+            it: 'Per la spesa di un gruppo c\'è il Carrefour, aperto dalle 7 a mezzanotte. Intorno trovi anche Esselunga, farmacie, bar e ristoranti.',
+            en: 'For group shopping there is a Carrefour supermarket, open from 7 a.m. to midnight. Esselunga, pharmacies, bars and restaurants are close by too.',
+          },
+          {
+            it: 'Se arrivate in auto potete parcheggiare in strada, oppure nel parcheggio custodito a pagamento sotto casa.',
+            en: 'If you come by car you can park on the street, or in the paid guarded car park downstairs.',
+          },
+        ],
+      },
       ratings: {
         overall: 4.92,
-        count: 98,
+        count: 117,
         topPercent: 5,
         breakdown: { cleanliness: 4.9, accuracy: 4.9, checkin: 4.9, communication: 5.0, location: 4.9, value: 4.9 },
       },
@@ -482,7 +601,7 @@ export const site = {
           text: "Pamela's place is good for families like mine or medium size groups. You can walk to the supermarket, the metro is just 3 min walk and you can find delicious local food around.",
         },
       ],
-      gallery: buildGallery('buschi', 20),
+      gallery: buildGallery('buschi'),
     },
   ],
 
@@ -519,10 +638,10 @@ export const site = {
     title: { it: 'Domande frequenti', en: 'Frequently asked questions' },
     items: [
       {
-        q: { it: 'Il check-in è flessibile?', en: 'Is check-in flexible?' },
+        q: { it: 'A che ora sono check-in e check-out?', en: 'What time are check-in and check-out?' },
         a: {
-          it: 'Sì. Facciamo self check-in con istruzioni inviate per tempo, quindi puoi arrivare quando ti è comodo, anche di notte o nel weekend. Pamela resta in contatto via WhatsApp per qualsiasi cosa.',
-          en: 'Yes. We do self check-in with instructions sent ahead of time, so you can arrive whenever suits you — late at night, on weekends. Pamela stays in touch on WhatsApp for anything you need.',
+          it: 'All\'orario che preferisci, sia per arrivare sia per ripartire. Il check-in è autonomo: ti mandiamo le istruzioni per tempo e puoi arrivare anche di notte o nel weekend. Pamela resta in contatto via WhatsApp per qualsiasi cosa.',
+          en: 'Whenever you like, both when you arrive and when you leave. You check in by yourself: we send the instructions ahead of time, so you can arrive late at night or at the weekend. Pamela stays in touch on WhatsApp for anything you need.',
         },
       },
       {
@@ -560,8 +679,8 @@ export const site = {
       {
         q: { it: 'Cosa trovo in casa?', en: 'What will I find in the apartment?' },
         a: {
-          it: 'Cucina completamente attrezzata, lavatrice (e asciugatrice in due delle tre case), WiFi, riscaldamento, aria condizionata o ventilatori. Asciugamani, lenzuola, shampoo, bagnoschiuma e phon sono già in casa.',
-          en: 'Fully equipped kitchen, washing machine (and dryer in two of the three homes), Wi-Fi, heating, air conditioning or fans. Towels, sheets, shampoo, shower gel and hair dryer are already provided.',
+          it: 'Cucina completamente attrezzata, lavatrice, asciugatrice, WiFi, riscaldamento, aria condizionata o ventilatori. Asciugamani, lenzuola, shampoo, bagnoschiuma e phon sono già in casa.',
+          en: 'Fully equipped kitchen, washing machine, dryer, Wi-Fi, heating, air conditioning or fans. Towels, sheets, shampoo, shower gel and hair dryer are already provided.',
         },
       },
       {
@@ -611,6 +730,10 @@ export const site = {
         it: 'Si è verificato un errore. Riprova o scrivici direttamente via email o WhatsApp.',
         en: 'An error occurred. Please try again or write us directly by email or WhatsApp.',
       },
+      privacy: {
+        it: 'Usiamo i tuoi dati solo per risponderti.',
+        en: 'We only use your details to reply to you.',
+      },
     },
   },
 
@@ -618,6 +741,9 @@ export const site = {
   footer: {
     rights: { it: 'Tutti i diritti riservati', en: 'All rights reserved' },
     host: { it: 'Host: Pamela Pinna', en: 'Host: Pamela Pinna' },
+    // Codice Identificativo Nazionale: obbligatorio in ogni annuncio, sito compreso.
+    cin: { it: 'CIN', en: 'National ID code (CIN)' },
+    privacy: { it: 'Informativa privacy', en: 'Privacy policy' },
   },
 
   // ─── Theme toggle (a11y) ─────────────────────────────────────
@@ -629,22 +755,24 @@ export const site = {
 
 // ─── Helper: costruisce la gallery di una casa dalle foto in public/images/case/{slug}/01..N.jpg ──
 // Il layout alterna in modo da generare un pattern Airbnb-style nella griglia masonry.
-function buildGallery(slug: 'donegani' | 'grossich' | 'buschi', count: number) {
-  const out: Array<{ src: string; alt: string; width: number; height: number; layout: 'full' | 'half' | 'tall'; caption: { it: string; en: string } }> = []
-  const casa = `Casa ${slug.charAt(0).toUpperCase()}${slug.slice(1)}`
-  for (let i = 1; i <= count; i++) {
+function buildGallery(slug: keyof typeof fotoCase) {
+  const out: Array<{ src: string; alt: { it: string; en: string }; width: number; height: number; layout: 'full' | 'half' | 'tall'; caption: { it: string; en: string } }> = []
+  const nome = `${slug.charAt(0).toUpperCase()}${slug.slice(1)}`
+  const casa = `Casa ${nome}`
+  fotoCase[slug].forEach(([it, en], index) => {
+    const i = index + 1
     const n = String(i).padStart(2, '0')
     // Pattern: ogni 7 foto una full, ogni 5 una tall, le altre half
     const layout: 'full' | 'half' | 'tall' = i % 7 === 1 ? 'full' : i % 5 === 0 ? 'tall' : 'half'
     out.push({
       src: `/images/case/${slug}/${n}.jpg`,
-      alt: `${casa} — Milano Lambrate (foto ${i})`,
+      alt: { it: `${casa}: ${it.charAt(0).toLowerCase()}${it.slice(1)}`, en: `${nome} Apartment: ${en.charAt(0).toLowerCase()}${en.slice(1)}` },
       width: layout === 'tall' ? 800 : layout === 'full' ? 1600 : 1200,
       height: layout === 'tall' ? 1200 : layout === 'full' ? 900 : 1200,
       layout,
       caption: { it: '', en: '' },
     })
-  }
+  })
   return out
 }
 

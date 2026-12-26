@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Container from '@/core/components/Container'
 import Section, { staggerItem } from '@/core/components/Section'
 import { site } from '@/content/site'
-import { t, type Locale } from '@/core/lib/i18n'
+import { t, formatRating, type Locale } from '@/core/lib/i18n'
 
 interface SocialProofProps {
   locale: Locale
@@ -65,7 +65,7 @@ export default function SocialProof({ locale }: SocialProofProps) {
                   <path d="M10 1.5l2.7 5.5 6 .9-4.3 4.2 1 6L10 15.3 4.6 18l1-6L1.3 7.9l6-.9z" />
                 </svg>
                 <span className="font-serif text-3xl text-stone-900 dark:text-stone-100 tabular-nums">
-                  {p.ratings.overall.toFixed(2).replace('.', ',')}
+                  {formatRating(p.ratings.overall, locale)}
                 </span>
               </div>
               <p className="text-xs uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">
@@ -120,7 +120,7 @@ export default function SocialProof({ locale }: SocialProofProps) {
                 >
                   <Image
                     src={p.src}
-                    alt={p.alt}
+                    alt={t(p.alt, locale)}
                     fill
                     className="object-cover"
                     sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 22vw"

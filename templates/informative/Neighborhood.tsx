@@ -26,7 +26,7 @@ export default function Neighborhood({ locale }: NeighborhoodProps) {
   // Per il lightbox usiamo tutte le foto del quartiere
   const allImages: LightboxImage[] = n.gallery.map((g) => ({
     src: g.src,
-    alt: g.alt,
+    alt: t(g.caption, locale),
     width: g.width,
     height: g.height,
     caption: g.caption,
@@ -99,11 +99,11 @@ export default function Neighborhood({ locale }: NeighborhoodProps) {
                     key={image.src}
                     onClick={() => setLightboxIndex(i)}
                     className={`relative overflow-hidden cursor-zoom-in group bg-stone-200 dark:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 ${cls}`}
-                    aria-label={`Apri ${image.alt}`}
+                    aria-label={`${locale === 'it' ? 'Apri' : 'Open'} ${t(image.caption, locale)}`}
                   >
                     <Image
                       src={image.src}
-                      alt={image.alt}
+                      alt={t(image.caption, locale)}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 1024px) 100vw, 40vw"

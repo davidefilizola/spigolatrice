@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import Container from '@/core/components/Container'
 import Button from '@/core/components/Button'
 import Section from '@/core/components/Section'
@@ -136,22 +137,22 @@ export default function Contact({ locale }: ContactProps) {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              <label htmlFor="contact-name" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
                 {t(f.name, locale)}
               </label>
-              <input name="name" type="text" required className={inputCls} />
+              <input id="contact-name" name="name" type="text" autoComplete="name" required className={inputCls} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              <label htmlFor="contact-email" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
                 {t(f.email, locale)}
               </label>
-              <input name="email" type="email" required className={inputCls} />
+              <input id="contact-email" name="email" type="email" autoComplete="email" required className={inputCls} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              <label htmlFor="contact-message" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
                 {t(f.message, locale)}
               </label>
-              <textarea name="message" rows={5} required className={`${inputCls} resize-none`} />
+              <textarea id="contact-message" name="message" rows={5} required className={`${inputCls} resize-none`} />
             </div>
 
             {status === 'success' && (
@@ -160,6 +161,13 @@ export default function Contact({ locale }: ContactProps) {
             {status === 'error' && (
               <p className="text-sm text-red-600 dark:text-red-400">{t(f.error, locale)}</p>
             )}
+
+            <p className="text-xs text-stone-500 dark:text-stone-400">
+              {t(f.privacy, locale)}{' '}
+              <Link href={`/${locale}/privacy`} className="underline underline-offset-2 hover:text-amber-700 dark:hover:text-amber-500">
+                {t(site.footer.privacy, locale)}
+              </Link>
+            </p>
 
             <Button type="submit" disabled={status === 'sending'} className="w-full sm:w-auto">
               {status === 'sending' ? '...' : t(f.send, locale)}
@@ -171,6 +179,7 @@ export default function Contact({ locale }: ContactProps) {
             <MapComponent
               lat={site.contact.coordinates.lat}
               lng={site.contact.coordinates.lng}
+              locale={locale}
               name={site.name}
               address={site.contact.address}
             />
