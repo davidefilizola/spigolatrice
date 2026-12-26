@@ -56,7 +56,7 @@ app/manifest.ts          ← PWA manifest
 public/icons/            ← Icone PWA (SVG sorgente + PNG generati)
 public/sw.js             ← Service worker minimale (PWA installabile)
 scripts/generate-icons.mjs ← Rigenera PNG da SVG quando cambia brand
-middleware.ts            ← Redirect / → /it
+proxy.ts                 ← Redirect / → /it
 ```
 
 **Regola di taglio**: se serve aggiungere un componente nuovo, decidi:

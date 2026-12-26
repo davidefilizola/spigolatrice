@@ -16,11 +16,11 @@ const OLD_URL_REDIRECTS: Record<string, string> = {
   '/buschi': '/case/buschi',
   '/donegani': '/case/donegani',
   '/gallery': '/galleria',
-  '/contact': '/#contatti',
-  '/milan-apartments': '/#case',
+  '/contact': '#contatti',
+  '/milan-apartments': '#case',
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // 1) Redirect 301 dalle vecchie URL del sito Zyro
